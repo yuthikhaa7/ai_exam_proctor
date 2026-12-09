@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface-canvas: #eef3f1;
+  --surface-shell: #f7faf9;
+  --surface-card: #ffffff;
+  --surface-border: #dfe8e4;
+  --text-primary: #0f241d;
+}
+
+html.dark {
+  --surface-canvas: #09120f;
+  --surface-shell: #0f1c17;
+  --surface-card: #13221d;
+  --surface-border: #1e352e;
+  --text-primary: #eaf4f0;
+}
+
+body {
+  color: var(--text-primary);
+  background-color: var(--surface-canvas);
+  min-height: 100vh;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Examination Deterrent Utilities */
+.prevent-select {
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
