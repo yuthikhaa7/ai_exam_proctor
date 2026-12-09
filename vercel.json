@@ -1,31 +1,23 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "services": {
-    "frontend": {
-      "root": "frontend/",
-      "framework": "nextjs"
+  "version": 2,
+  "builds": [
+    {
+      "src": "frontend/package.json",
+      "use": "@vercel/next"
     },
-    "backend": {
-      "root": ".",
-      "entrypoint": "app/main.py"
+    {
+      "src": "main.py",
+      "use": "@vercel/python"
     }
-  },
-  "functions": {
-    "app/main.py": {
-      "maxDuration": 300
+  ],
+  "routes": [
+    {
+      "src": "/(auth|student|examiner|admin|questions|exams|grading|health|docs|openapi.json)(.*)",
+      "dest": "main.py"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "frontend/$1"
     }
-  },
-  "rewrites": [
-    { "source": "/auth/:path*", "destination": { "service": "backend" } },
-    { "source": "/student/:path*", "destination": { "service": "backend" } },
-    { "source": "/examiner/:path*", "destination": { "service": "backend" } },
-    { "source": "/admin/:path*", "destination": { "service": "backend" } },
-    { "source": "/questions/:path*", "destination": { "service": "backend" } },
-    { "source": "/exams/:path*", "destination": { "service": "backend" } },
-    { "source": "/grading/:path*", "destination": { "service": "backend" } },
-    { "source": "/health", "destination": { "service": "backend" } },
-    { "source": "/docs", "destination": { "service": "backend" } },
-    { "source": "/openapi.json", "destination": { "service": "backend" } },
-    { "source": "/(.*)", "destination": { "service": "frontend" } }
   ]
 }
